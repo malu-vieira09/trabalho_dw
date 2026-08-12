@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineBusca - Login</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div id="login-box" class="auth-box">
+            <h2>Entrar no CineBusca</h2>
+            <form id="login-form">
+                <input type="email" id="login-email" placeholder="E-mail" required>
+                <input type="password" id="login-password" placeholder="Senha" required>
+                <button type="submit" class="btn-primary">Entrar</button>
+            </form>
+            <p>Não tem uma conta? <a href="#" id="go-to-register">Cadastre-se</a></p>
+        </div>
+
+        <div id="register-box" class="auth-box hidden">
+            <h2>Criar Conta</h2>
+            <form id="register-form">
+                <input type="text" id="reg-name" placeholder="Nome Completo" required>
+                <input type="email" id="reg-email" placeholder="E-mail" required>
+                <input type="password" id="reg-password" placeholder="Senha" required>
+                <button type="submit" class="btn-secondary">Cadastrar</button>
+            </form>
+            <p>Já tem uma conta? <a href="#" id="go-to-login">Faça Login</a></p>
+        </div>
+    </div>
+
+    <script src="./auth.js"></script>
+</body>
+</html>

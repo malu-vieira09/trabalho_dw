@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineBusca - Buscar Filmes</title>
+    <link rel="icon" type="image/svg+xml" href="icon.png">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+               <div class="header-cinema">
+                  <img src="icon.png" alt="Ícone de Claquete de Cinema" class="header-icon">
+        <h1 class="titulo-cine-busca">
+            <span>Cine Busca</span>
+        </h1>
+    </div>
+            <nav class="nav-menu">
+                <a href="menu.html">Menu Principal</a>
+                <a href="movies.html" class="active">Pesquisar</a>
+                <a href="sobre.html">Sobre</a>
+            </nav>
+            <div class="user-info">
+                <span id="user-welcome">Olá</span>
+                <button id="logout-btn">Sair</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <section class="search-section">
+            <h2>Pesquisar Filmes e Séries</h2>
+            <form id="search-form">
+                <input type="text" id="search-input" placeholder="Digite no mínimo 3 caracteres...">
+                <button type="submit" class="btn-search">Buscar</button>
+            </form>
+            <div id="validation-error" class="error-text hidden"></div>
+
+            <div class="history-container">
+                <span>Buscas Recentes:</span>
+                <div id="search-history-list"></div>
+            </div>
+        </section>
+
+        <!-- 1º Requisito: Grid alinhada ao centro via CSS -->
+        <section id="movies-container" class="movies-grid"></section>
+    </main>
+
+    <script src="./movies.js"></script>
+    <!-- RODAPÉ DE ATENDIMENTO E AJUDA -->
+<footer class="cinema-footer">
+    <div class="footer-container">
+        <div class="footer-brand">
+            <h3>Cine<span class="highlight">Busca</span></h3>
+            <p>Seu catálogo definitivo de filmes e séries.</p>
+        </div>
+        
+        <div class="footer-help">
+            <h4>Precisa de Ajuda?</h4>
+            <ul>
+                <li><a href="mailto:suporte@cineauth.com">📧 suporte@cineauth.com</a></li>
+                <li><a href="tel:+550800123456">📞 0800 123 456</a> (Atendimento 24h)</li>
+                <li><a href="#">💬 Chat Online (Disponível)</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 CineAuth. Todos os direitos reservados. Desenvolvido por ML.</p>
+    </div>
+</footer>
+</body>
+</html>

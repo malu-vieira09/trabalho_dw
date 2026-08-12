@@ -1,0 +1,476 @@
+/* --- NOVA PALETA DE CORES DE CINEMA --- */
+:root {
+    --red: #E50914;          /* Vermelho Estilo Netflix/Cinema */
+    --gold: #FFC107;         /* Amarelo Ouro para Notas e Destaques */
+    --bg-dark: #000000;      /* Preto Puro para o Fundo Principal */
+    --bg-card: #1A1A1A;      /* Cinza Escuro para os Cards e Caixas */
+    --input-bg: #2B2B2B;     /* Cinza Médio para inputs */
+    --text-white: #FFFFFF;   /* Texto Principal */
+    --text-gray: #B3B3B3;    /* Texto Secundário */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    min-height: 100vh;
+}
+
+.hidden { display: none !important; }
+.text-center { text-align: center; }
+
+/* --- MENU DE NAVEGAÇÃO --- */
+header {
+    background-color: var(--bg-card);
+    padding: 15px 20px;
+    border-bottom: 2px solid var(--red);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-menu a {
+    color: var(--text-gray);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 5px 10px;
+    transition: color 0.2s;
+}
+
+.nav-menu a:hover, .nav-menu a.active {
+    color: var(--gold);
+}
+
+.nav-menu a.active {
+    border-bottom: 2px solid var(--gold);
+}
+
+.highlight { color: var(--red); }
+
+/* --- 1º REQUISITO: CENTRALIZAÇÃO DA SEÇÃO DE BUSCA SEM ENCOSTAR NO MENU --- */
+.search-section {
+    max-width: 600px;
+    margin: 80px auto 40px auto; /* Aumentado para 80px superior para não encostar no menu */
+    padding: 0 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#search-form {
+    display: flex;
+    width: 100%;
+    gap: 10px;
+    margin: 25px 0 15px 0;
+}
+
+#search-input {
+    flex: 1;
+    padding: 14px;
+    border-radius: 6px;
+    border: 2px solid var(--input-bg);
+    background-color: var(--bg-card);
+    color: white;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+#search-input:focus {
+    outline: none;
+    border-color: var(--gold);
+}
+
+.btn-search {
+    background-color: var(--red);
+    color: white;
+    padding: 0 28px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: filter 0.2s;
+}
+
+.btn-search:hover {
+    filter: brightness(1.2);
+}
+
+/* Histórico de buscas */
+.history-container {
+    font-size: 0.9rem;
+    color: var(--text-gray);
+    margin-top: 5px;
+}
+
+#search-history-list {
+    display: inline-flex;
+    gap: 8px;
+    margin-left: 10px;
+    flex-wrap: wrap;
+}
+
+.history-badge {
+    background-color: var(--input-bg);
+    color: var(--text-white);
+    padding: 4px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    border: 1px solid transparent;
+    transition: 0.2s;
+}
+
+.history-badge:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.error-text {
+    color: var(--red);
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+/* Grid de Filmes Centralizada */
+.movies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 280px));
+    gap: 30px;
+    margin-top: 20px;
+    margin-bottom: 60px;
+    justify-content: center; 
+}
+
+.movie-card-link { text-decoration: none; color: inherit; display: block; }
+.movie-card {
+    background-color: var(--bg-card);
+    border-radius: 8px;
+    overflow: hidden;
+    height: 100%;
+    transition: transform 0.2s;
+    border-bottom: 3px solid var(--red);
+}
+
+.movie-card:hover { 
+    transform: translateY(-5px); 
+    box-shadow: 0 5px 15px rgba(229, 9, 20, 0.4);
+}
+.movie-card img { width: 100%; height: 360px; object-fit: cover; }
+.movie-info { padding: 15px; }
+.movie-info h3 { font-size: 1rem; margin-bottom: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.movie-meta { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-gray); }
+.type-tag { text-transform: uppercase; color: var(--gold); font-weight: bold; }
+
+/* --- 2º REQUISITO: TELA DE LOGIN COM MAIS ESPAÇAMENTO E RESPIRABILIDADE --- */
+.auth-container { 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    min-height: 100vh; 
+    padding: 20px;
+}
+
+.auth-box { 
+    background-color: var(--bg-card); 
+    padding: 50px 40px; /* Aumentado o padding interno vertical para dar mais espaço */
+    border-radius: 12px; 
+    width: 100%; 
+    max-width: 420px; 
+    border-top: 5px solid var(--red); 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.auth-box h2 {
+    margin-bottom: 35px; /* Aumentado a distância do título para os inputs */
+    text-align: center;
+    font-size: 1.8rem;
+    letter-spacing: 0.5px;
+}
+
+.auth-box input { 
+    width: 100%; 
+    padding: 14px; /* Inputs ligeiramente maiores e mais confortáveis */
+    margin-bottom: 24px; /* Aumentado o espaçamento entre um elemento e outro para não ficar grudado */
+    background-color: var(--input-bg); 
+    border: 2px solid transparent; 
+    border-radius: 6px; 
+    color: white; 
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+.auth-box input:focus { border-color: var(--gold); outline: none; }
+
+.btn-primary { 
+    width: 100%; 
+    padding: 14px; 
+    background-color: var(--red); 
+    color: white; 
+    border-radius: 6px; 
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 5px; /* Margem extra antes do botão */
+}
+
+.btn-secondary { 
+    width: 100%; 
+    padding: 14px; 
+    background-color: var(--gold); 
+    color: #121214; 
+    border-radius: 6px; 
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+.auth-box p { margin-top: 25px; text-align: center; color: var(--text-gray); }
+.auth-box p a { color: var(--gold); text-decoration: none; font-weight: 600; }
+
+/* --- PÁGINA SOBRE DO PROJETO --- */
+.about-section {
+    background-color: var(--bg-card);
+    padding: 40px;
+    border-radius: 12px;
+    margin: 40px auto;
+    max-width: 1000px;
+    border-top: 4px solid var(--red);
+}
+
+/* Container do Card de Identificação configurado em Flexbox */
+.card-identificacao {
+    display: flex;
+    flex-direction: column; /* Padrão mobile: empilhado */
+    align-items: center;
+    gap: 20px;
+}
+
+/* Elemento de Texto Interno do Card */
+.about-info-text {
+    flex: 1;
+    width: 100%;
+}
+
+/* Estilização e Animação do Avatar com as Iniciais ML */
+.about-avatar {
+    width: 80px;
+    height: 80px;
+    min-width: 80px; /* Garante que o círculo não amasse */
+    background-color: var(--bg-dark);
+    border: 3px solid var(--red);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--gold);
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    font-family: 'Arial Black', sans-serif;
+    box-shadow: 0 0 0 0 rgba(229, 9, 20, 0.7);
+    animation: avatarPulse 1.8s infinite ease-in-out;
+}
+
+/* Animação de pulsação baseada nas cores de cinema */
+@keyframes avatarPulse {
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(229, 9, 20, 0.8);
+    }
+    70% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 12px rgba(229, 9, 20, 0);
+    }
+    100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(229, 9, 20, 0);
+    }
+}
+
+/* Media Query para telas maiores (computador/tablet) - Alinha Lado a Lado */
+@media (min-width: 576px) {
+    .card-identificacao {
+        flex-direction: row; /* Alinha o avatar e os textos lado a lado */
+        align-items: flex-start; /* Alinha o topo do avatar com o topo do texto */
+    }
+}
+
+/* --- RODAPÉ DE CINEMA MINIMALISTA --- */
+.cinema-footer {
+    background-color: var(--bg-card);
+    border-top: 2px solid var(--red);
+    padding: 25px 20px 15px 20px; /* Reduzido o padding para o rodapé ficar mais baixo */
+    margin-top: 120px; /* Aumentado significativamente para desgrudar do conteúdo do site */
+    width: 100%;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Menos espaço entre as colunas */
+}
+
+.footer-brand h3 {
+    font-size: 1.3rem;
+    margin-bottom: 5px;
+}
+
+.footer-brand p {
+    color: var(--text-gray);
+    font-size: 0.85rem;
+}
+
+.cinema-footer h4 {
+    color: var(--gold);
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.cinema-footer ul {
+    list-style: none;
+    padding: 0;
+}
+
+.cinema-footer ul li {
+    margin-bottom: 6px; /* Itens mais juntos para economizar altura */
+}
+
+.cinema-footer ul li a {
+    color: var(--text-gray);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s ease;
+}
+
+.cinema-footer ul li a:hover {
+    color: var(--text-white);
+}
+
+/* Base do Rodapé (Copyright) */
+.footer-bottom {
+    max-width: 1200px;
+    margin: 15px auto 0 auto; /* Reduzida a margem superior */
+    padding-top: 12px;
+    border-top: 1px solid var(--input-bg);
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-gray);
+}
+
+/* Disposição em colunas para telas grandes */
+@media (min-width: 768px) {
+    .footer-container {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+    }
+    
+    .footer-brand, .footer-help, .footer-info {
+        flex: 1;
+    }
+}
+
+/* Container do título para garantir alinhamento */
+.header-cinema {
+    display: flex;
+    justify-content: center; /* Centraliza o título na tela (mude para flex-start se for no canto esquerdo) */
+    padding: 20px 0;
+}
+
+/* Alinha o ícone e o texto lado a lado */
+.titulo-cine-busca {
+    display: flex;
+    align-items: center;
+    gap: 12px;             /* Espaçamento perfeito entre o ícone e o texto */
+    font-size: 3rem;       /* Tamanho do seu título grande */
+    font-weight: bold;
+    color: #ffffff;        /* Cor do seu texto (ajuste se necessário) */
+    margin: 0;
+}
+
+/* Ajuste e Cor do Ícone de Cinema */
+.header-icon {
+    width: 80px;           /* Altura e largura proporcionais ao texto */
+    height: 80px;
+    
+    /* 🎨 CORES DO SITE: Altere o 'fill' abaixo para a cor principal do seu site! */
+    fill: #ffcc00;         /* Amarelo/Dourado. Se o seu site for estilo Netflix, mude para #E50914 */
+    
+    transition: transform 0.3s ease;
+}
+
+/* Efeito sutil ao passar o mouse por cima do título */
+.titulo-cine-busca:hover .header-icon {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+
+
+.about-section h2 { margin-bottom: 30px; }
+.about-grid { display: flex; flex-direction: column; gap: 25px; }
+.about-card { background-color: var(--input-bg); padding: 25px; border-radius: 8px; border-left: 4px solid var(--gold); }
+.about-card h3 { color: var(--red); margin-bottom: 15px; font-size: 1.2rem; }
+.about-card p { color: #e0e0e0; line-height: 1.6; margin-bottom: 10px; font-size: 0.95rem; }
+.about-card code { background-color: var(--bg-dark); padding: 2px 6px; border-radius: 4px; color: var(--gold); }
+
+@media(min-width: 768px) {
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; }
+    .about-card:last-child { grid-column: 1 / -1; }
+}
+
+/* --- DETALHES DEDICADOS --- */
+.navigation-back { margin: 30px 0 20px 0; }
+.btn-back { color: var(--gold); text-decoration: none; font-weight: bold; }
+.btn-back:hover { color: var(--red); }
+.details-section { background-color: var(--bg-card); border-radius: 12px; padding: 40px; border-left: 6px solid var(--red); }
+.details-wrapper { display: flex; gap: 40px; flex-wrap: wrap; }
+.details-poster img { max-width: 300px; border-radius: 8px; width: 100%; box-shadow: 0 5px 20px rgba(0,0,0,0.6); }
+.details-info { flex: 1; min-width: 300px; }
+.details-type { background-color: var(--red); padding: 4px 8px; font-size: 0.75rem; border-radius: 4px; font-weight: bold; }
+.details-info h2 { margin: 15px 0; font-size: 2.2rem; }
+.details-meta-tags { margin-bottom: 20px; display: flex; gap: 15px; flex-wrap: wrap; }
+.tag-rating { background-color: var(--gold); color: #121214; padding: 3px 8px; font-weight: bold; border-radius: 4px; }
+.genre-badge { background-color: var(--input-bg); border: 1px solid var(--gold); color: var(--gold); padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; margin-right: 8px; display: inline-block; margin-bottom: 5px; }
+.details-block { margin: 20px 0; }
+.details-block h3 { color: var(--red); margin-bottom: 8px; border-bottom: 1px solid var(--input-bg); padding-bottom: 4px; }
+.full-plot { line-height: 1.6; color: #e0e0e0; text-align: justify; }
+.spec-item { padding: 8px 0; border-bottom: 1px solid var(--input-bg); }
+.spec-item strong { width: 110px; display: inline-block; color: var(--text-gray); }
+
+/* --- MENU / HOME PRINCIPAL --- */
+.welcome-box { background-color: var(--bg-card); padding: 50px 40px; border-radius: 12px; max-width: 700px; margin: 60px auto; border-top: 4px solid var(--red); text-align: center; }
+.welcome-box p { color: var(--text-gray); margin: 20px 0; line-height: 1.6; }
+.menu-shortcuts { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-top: 30px; }
+.btn-primary-link, .btn-secondary-link { text-decoration: none; padding: 12px 24px; border-radius: 6px; font-weight: bold; text-align: center; transition: 0.2s; }
+.btn-primary-link { background-color: var(--red); color: white; }
+.btn-secondary-link { background-color: var(--gold); color: #121214; }
+.btn-primary-link:hover, .btn-secondary-link:hover { filter: brightness(1.2); }
+
+#logout-btn { background-color: transparent; border: 1px solid var(--red); color: var(--red); padding: 5px 10px; border-radius: 4px; cursor: pointer; font-weight: bold; transition: 0.2s; }
+#logout-btn:hover { background-color: var(--red); color: white; }
+.loading, .error-msg { text-align: center; color: var(--text-gray); padding: 20px; grid-column: 1/-1; }

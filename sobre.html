@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineBusca - Sobre o Projeto</title>
+    <link rel="icon" type="image/svg+xml" href="icon.png">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="header-cinema">
+                  <img src="icon.png" alt="Ícone de Claquete de Cinema" class="header-icon">
+        <h1 class="titulo-cine-busca">
+            <span>Cine Busca</span>
+        </h1>
+    </div>
+            <nav class="nav-menu">
+                <a href="menu.html">Menu Principal</a>
+                <a href="movies.html">Pesquisar Filmes</a>
+                <a href="sobre.html" class="active">Sobre</a>
+            </nav>
+            <div class="user-info">
+                <span id="user-welcome">Olá</span>
+                <button id="logout-btn">Sair</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <section class="about-section">
+            <h2>Ficha Técnica do Projeto</h2>
+            
+            <div class="about-grid">
+               <div class="about-card card-identificacao">
+    <!-- O Avatar inserido aqui ficará ao lado dos textos -->
+                <div class="about-avatar" id="authorInitial">ML</div>
+                    
+                    <div class="about-info-text">
+                        <h3>Identificação</h3>
+                        <p><strong>Projeto:</strong> Catálogo CineAuth Interativo</p>
+                        <p><strong>Aluno:</strong> [Seu Nome Completo aqui]</p>
+                        <p><strong>Curso:</strong> Análise e Desenvolvimento de Sistemas / Engenharia de Software</p>
+                    </div>
+                </div>
+                <div class="about-card">
+                    <h3>Programação Utilizada</h3>
+                    <p><strong>Front-end:</strong> HTML5 Estrutural Puro e Semântico.</p>
+                    <p><strong>Estilização:</strong> CSS3 Avançado com variáveis CSS (Custom Properties), Flexbox e CSS Grid Layout.</p>
+                    <p><strong>Interatividade:</strong> JavaScript Puro com manipulação de LocalStorage</p>
+                </div>
+
+                <div class="about-card">
+                    <h3>Arquitetura e Infraestrutura</h3>
+                    <p><strong>API utlizada:</strong> OMDb API</p>
+                    <p><strong>Back-end:</strong> Não possui back-end centralizado dedicado</p>
+                    <p><strong>Persistência de Dados:</strong> Armazenamento local persistente gerenciado via <code>LocalStorage</code> para retenção estável de sessões de usuários cadastrados e histórico de buscas recentes.</p>
+                    <p><strong>Responsividade:</strong> Design 100% Responsivo adaptado via Mobile-First</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="./sobre.js"></script>
+    <!-- RODAPÉ DE ATENDIMENTO E AJUDA -->
+<footer class="cinema-footer">
+    <div class="footer-container">
+        <div class="footer-brand">
+            <h3>Cine<span class="highlight">Busca</span></h3>
+            <p>Seu catálogo definitivo de filmes e séries.</p>
+        </div>
+        
+        <div class="footer-help">
+            <h4>Precisa de Ajuda?</h4>
+            <ul>
+                <li><a href="mailto:suporte@cineauth.com">📧 suporte@cineauth.com</a></li>
+                <li><a href="tel:+550800123456">📞 0800 123 456</a> (Atendimento 24h)</li>
+                <li><a href="#">💬 Chat Online (Disponível)</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 CineBusca. Todos os direitos reservados. Desenvolvido por ML.</p>
+    </div>
+</footer>
+</body>
+</html>
+
